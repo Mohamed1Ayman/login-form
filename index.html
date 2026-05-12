@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>تسجيل الدخول | إنشاء حساب</title>
+  <!-- Font Awesome للأيقونات -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e9edf5 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      margin: 0;
+      direction: rtl;
+    }
+
+    /* الحاوية الرئيسية */
+    .container {
+      background: #ffffff;
+      width: 100%;
+      max-width: 480px;
+      border-radius: 32px;
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.08), 0 10px 25px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      padding: 2.5rem 2rem 2.8rem;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    /* رأس النموذج مع التبديل */
+    .form-header {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-bottom: 2.5rem;
+      background: #f1f5f9;
+      padding: 0.5rem;
+      border-radius: 60px;
+      position: relative;
+    }
+
+    .toggle-btn {
+      flex: 1;
+      padding: 0.9rem 1.2rem;
+      border: none;
+      background: transparent;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #64748b;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+      z-index: 2;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    .toggle-btn.active {
+      background: #ffffff;
+      color: #1e293b;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+      font-weight: 700;
+    }
+
+    /* حاوية النماذج مع حركة انزلاقية */
+    .forms-wrapper {
+      position: relative;
+      overflow: hidden;
+      min-height: 380px;
+    }
+
+    .form-panel {
+      position: absolute;
+      width: 100%;
+      top: 0;
+      right: 0;
+      transition: all 0.5s ease-in-out;
+      opacity: 0;
+      transform: translateX(30px);
+      pointer-events: none;
+    }
+
+    .form-panel.active {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+      position: relative;
+    }
+
+    /* مجموعة الحقول */
+    .input-group {
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #334155;
+      letter-spacing: 0.3px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 0.95rem 1.2rem;
+      padding-right: 3rem;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 20px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      outline: none;
+      color: #0f172a;
+      font-weight: 500;
+      direction: rtl;
+    }
+
+    .input-field:focus {
+      border-color: #7c3aed;
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.1);
+    }
+
+    .input-icon {
+      position: absolute;
+      right: 1.1rem;
+      top: 2.8rem;
+      color: #94a3b8;
+      font-size: 1.2rem;
+      transition: color 0.3s;
+      pointer-events: none;
+    }
+
+    .input-field:focus ~ .input-icon,
+    .input-group:focus-within .input-icon {
+      color: #7c3aed;
+    }
+
+    /* خيارات إضافية */
+    .options-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 1.8rem 0 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .remember-me {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #475569;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .remember-me input {
+      accent-color: #7c3aed;
+      width: 18px;
+      height: 18px;
+      margin-left: 0.2rem;
+    }
+
+    .forgot-link {
+      color: #7c3aed;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .forgot-link:hover {
+      color: #5b21b6;
+    }
+
+    /* زر الإرسال الأساسي */
+    .submit-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      color: white;
+      border: none;
+      padding: 1rem;
+      border-radius: 25px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      letter-spacing: 0.5px;
+      margin-top: 0.5rem;
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .submit-btn:hover {
+      background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+      transform: translateY(-2px);
+      box-shadow: 0 15px 30px rgba(124, 58, 237, 0.4);
+    }
+
+    .submit-btn i {
+      font-size: 1rem;
+    }
+
+    /* فاصل أو تسجيل الدخول الاجتماعي */
+    .divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 2rem 0 1.5rem;
+      color: #94a3b8;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .divider::before {
+      margin-left: 0.8rem;
+    }
+
+    .divider::after {
+      margin-right: 0.8rem;
+    }
+
+    .social-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .social-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid #e2e8f0;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: #334155;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-4px);
+      border-color: #cbd5e1;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+    }
+
+    .fa-google { color: #ea4335; }
+    .fa-facebook-f { color: #1877f2; }
+    .fa-apple { color: #000000; }
+
+    /* إشعار صغير */
+    .terms-text {
+      text-align: center;
+      margin-top: 1.8rem;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    .terms-text a {
+      color: #7c3aed;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* استجابة للموبايل */
+    @media (max-width: 480px) {
+      .container {
+        padding: 1.8rem 1.5rem;
+      }
+      .toggle-btn {
+        padding: 0.7rem 0.8rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- أزرار التبديل -->
+    <div class="form-header">
+      <button class="toggle-btn active" id="loginToggle">تسجيل الدخول</button>
+      <button class="toggle-btn" id="signupToggle">إنشاء حساب</button>
+    </div>
+
+    <!-- النماذج -->
+    <div class="forms-wrapper">
+      
+      <!-- نموذج تسجيل الدخول -->
+      <div class="form-panel active" id="loginPanel">
+        <form id="loginForm" onsubmit="return false;">
+          <div class="input-group">
+            <label>البريد الإلكتروني</label>
+            <input type="email" class="input-field" placeholder="example@email.com" dir="ltr" required>
+            <i class="fas fa-envelope input-icon"></i>
+          </div>
+          <div class="input-group">
+            <label>كلمة المرور</label>
+            <input type="password" class="input-field" placeholder="••••••••" required>
+            <i class="fas fa-lock input-icon"></i>
+          </div>
+          <div class="options-row">
+            <label class="remember-me">
+              <input type="checkbox" checked> تذكرني
+            </label>
+            <a href="#" class="forgot-link">نسيت كلمة المرور؟</a>
+          </div>
+          <button type="submit" class="submit-btn">
+            <i class="fas fa-sign-in-alt"></i> دخول
+          </button>
+        </form>
+        <div class="divider">أو سجل دخول بـ</div>
+        <div class="social-buttons">
+          <button class="social-btn"><i class="fab fa-google"></i></button>
+          <button class="social-btn"><i class="fab fa-facebook-f"></i></button>
+          <button class="social-btn"><i class="fab fa-apple"></i></button>
+        </div>
+      </div>
+
+      <!-- نموذج إنشاء الحساب -->
+      <div class="form-panel" id="signupPanel">
+        <form id="signupForm" onsubmit="return false;">
+          <div class="input-group">
+            <label>الاسم الكامل</label>
+            <input type="text" class="input-field" placeholder="أحمد محمد" required>
+            <i class="fas fa-user input-icon"></i>
+          </div>
+          <div class="input-group">
+            <label>البريد الإلكتروني</label>
+            <input type="email" class="input-field" placeholder="example@email.com" dir="ltr" required>
+            <i class="fas fa-envelope input-icon"></i>
+          </div>
+          <div class="input-group">
+            <label>كلمة المرور</label>
+            <input type="password" class="input-field" placeholder="••••••••" required>
+            <i class="fas fa-lock input-icon"></i>
+          </div>
+          <div class="input-group">
+            <label>تأكيد كلمة المرور</label>
+            <input type="password" class="input-field" placeholder="••••••••" required>
+            <i class="fas fa-check-circle input-icon"></i>
+          </div>
+          <button type="submit" class="submit-btn">
+            <i class="fas fa-user-plus"></i> إنشاء حساب
+          </button>
+        </form>
+        <div class="divider">أو سجل بواسطة</div>
+        <div class="social-buttons">
+          <button class="social-btn"><i class="fab fa-google"></i></button>
+          <button class="social-btn"><i class="fab fa-facebook-f"></i></button>
+          <button class="social-btn"><i class="fab fa-apple"></i></button>
+        </div>
+        <p class="terms-text">
+          بالتسجيل، أنت توافق على <a href="#">الشروط والأحكام</a> وسياسة الخصوصية
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // التبديل بين النموذجين بحركة انسيابية
+    const loginToggle = document.getElementById('loginToggle');
+    const signupToggle = document.getElementById('signupToggle');
+    const loginPanel = document.getElementById('loginPanel');
+    const signupPanel = document.getElementById('signupPanel');
+
+    function showLogin() {
+      loginToggle.classList.add('active');
+      signupToggle.classList.remove('active');
+      loginPanel.classList.add('active');
+      signupPanel.classList.remove('active');
+    }
+
+    function showSignup() {
+      signupToggle.classList.add('active');
+      loginToggle.classList.remove('active');
+      signupPanel.classList.add('active');
+      loginPanel.classList.remove('active');
+    }
+
+    loginToggle.addEventListener('click', showLogin);
+    signupToggle.addEventListener('click', showSignup);
+
+    // إعادة ضبط الاتجاه عند الضغط على الأزرار (اختياري)
+    document.querySelectorAll('.submit-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const form = e.target.closest('form');
+        if (form) {
+          // محاكاة فقط - لا يتم إرسال حقيقي
+          alert('✨ تم إرسال البيانات بنجاح (تجريبي)');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
